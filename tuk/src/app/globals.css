@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* ─── PRD 7.2 기본 팔레트 (Light Mode 전용) ─── */
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F7F8F9;
+  --bg-tertiary: #F0F1F3;
+  --text-primary: #191F28;
+  --text-secondary: #6B7684;
+  --text-tertiary: #B0B8C1;
+  --accent: #3182F6;
+  --accent-bg: #E8F3FF;
+  --divider: #F0F1F3;
+
+  /* 카테고리 컬러 */
+  --cat-observation: #0D9B85;
+  --cat-observation-bg: #E6F7F4;
+  --cat-todo: #3182F6;
+  --cat-todo-bg: #E8F3FF;
+  --cat-private: #8B5CF6;
+  --cat-private-bg: #F0EAFF;
+  --cat-mindcare: #F43F5E;
+  --cat-mindcare-bg: #FEE8EC;
+  --cat-lesson: #D97706;
+  --cat-lesson-bg: #FFF7E6;
+  --cat-communication: #0891B2;
+  --cat-communication-bg: #E0F7FA;
+}
+
+/* ─── Tailwind v4 theme tokens ─── */
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-tertiary: var(--bg-tertiary);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-accent: var(--accent);
+  --color-accent-bg: var(--accent-bg);
+  --color-divider: var(--divider);
+
+  --font-sans: var(--font-pretendard), "Pretendard", system-ui, sans-serif;
+  --font-logo: var(--font-nunito), "Nunito", sans-serif;
+}
+
+/* ─── 기본 스타일 초기화 ─── */
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── 앱 셸 ─── */
+#app-shell {
+  min-height: 100dvh;
+}
+
+/* ─── 스크롤바 숨김 유틸 ─── */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
