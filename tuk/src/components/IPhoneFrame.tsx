@@ -22,7 +22,7 @@ export default function IPhoneFrame({ children }: Props) {
         </div>
 
         {/* 콘텐츠 영역 */}
-        <div className="h-[calc(100%-59px-34px)] overflow-auto">
+        <div className="relative h-[calc(100%-59px-34px)] overflow-hidden">
           {children}
         </div>
 

@@ -1,16 +1,19 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
+import Link from 'next/link';
 import { useViewStore } from '@/lib/store/useViewStore';
 import Sidebar from '@/components/Sidebar';
 import TabBar from '@/components/TabBar';
 import ViewToggle from '@/components/ViewToggle';
 import IPhoneFrame from '@/components/IPhoneFrame';
+import ThemeProvider from '@/components/ThemeProvider';
 
 export default function TabsLayout({ children }: { children: React.ReactNode }) {
   const viewMode = useViewStore((s) => s.viewMode);
 
   return (
+    <ThemeProvider>
     <AnimatePresence mode="wait">
       {viewMode === 'desktop' ? (
         <motion.div
@@ -23,10 +26,18 @@ export default function TabsLayout({ children }: { children: React.ReactNode }) 
         >
           {/* 헤더 */}
           <header className="flex items-center justify-between h-16 px-6 border-b border-divider bg-bg-primary shrink-0">
-            <h1 className="font-logo text-[22px] font-extrabold text-text-primary">
+            <Link href="/home" className="font-logo text-[22px] font-extrabold text-text-primary hover:opacity-80 transition-opacity">
               TUK
-            </h1>
-            <ViewToggle />
+            </Link>
+            <div className="flex items-center gap-3">
+              <Link
+                href="/"
+                className="px-3 py-1.5 rounded-lg text-[13px] font-medium bg-accent-bg text-accent hover:bg-accent/10 transition-colors"
+              >
+                소개보기
+              </Link>
+              <ViewToggle />
+            </div>
           </header>
 
           {/* 사이드바 + 메인 */}
@@ -55,7 +66,7 @@ export default function TabsLayout({ children }: { children: React.ReactNode }) 
 
           {/* 아이폰 프레임 */}
           <IPhoneFrame>
-            <div className="flex flex-col h-full">
+            <div className="relative flex flex-col h-full">
               <div className="flex-1 overflow-auto pb-[72px]">
                 {children}
               </div>
@@ -68,5 +79,6 @@ export default function TabsLayout({ children }: { children: React.ReactNode }) 
         </motion.div>
       )}
     </AnimatePresence>
+    </ThemeProvider>
   );
 }

@@ -1,15 +1,22 @@
 @import "tailwindcss";
 
-/* ─── PRD 7.2 기본 팔레트 (Light Mode 전용) ─── */
+/* ─── PRD 7.2 브랜드 컬러 (2톤 시스템) ─── */
 :root {
+  /* 브랜드 컬러 */
+  --brand-primary: #334155;   /* 슬레이트: 앱 내부 메인 (툭 버튼, 활성 탭 등) */
+  --brand-accent: #0D9B85;    /* 민트: 온보딩/성공 피드백 */
+
+  /* 기본 팔레트 */
   --bg-primary: #FFFFFF;
   --bg-secondary: #F7F8F9;
   --bg-tertiary: #F0F1F3;
   --text-primary: #191F28;
   --text-secondary: #6B7684;
   --text-tertiary: #B0B8C1;
-  --accent: #3182F6;
-  --accent-bg: #E8F3FF;
+  --accent: #334155;          /* 앱 내부 CTA, 활성 탭 */
+  --accent-bg: #F1F5F9;       /* 슬레이트 계열 배경 */
+  --success: #0D9B85;         /* 성공/완료 피드백 (민트) */
+  --success-bg: #E6F7F4;      /* 성공 배경 */
   --divider: #F0F1F3;
 
   /* 카테고리 컬러 */
@@ -25,6 +32,48 @@
   --cat-lesson-bg: #FFF7E6;
   --cat-communication: #0891B2;
   --cat-communication-bg: #E0F7FA;
+
+  /* 브랜드 민트 (온보딩/랜딩용) */
+  --teal: #0D9B85;
+  --teal-bg: #E6F7F4;
+}
+
+/* ─── Dark Mode ─── */
+[data-theme="dark"] {
+  /* 브랜드 컬러 */
+  --brand-primary: #94A3B8;   /* 슬레이트 밝게 */
+  --brand-accent: #10B981;    /* 민트 밝게 */
+
+  /* 기본 팔레트 */
+  --bg-primary: #1A1A1A;
+  --bg-secondary: #262626;
+  --bg-tertiary: #333333;
+  --text-primary: #F5F5F5;
+  --text-secondary: #A3A3A3;
+  --text-tertiary: #737373;
+  --accent: #94A3B8;          /* 슬레이트 밝게 */
+  --accent-bg: #334155;       /* 슬레이트 어둡게 */
+  --success: #10B981;         /* 민트 밝게 */
+  --success-bg: #064E3B;      /* 민트 어둡게 */
+  --divider: #404040;
+
+  /* 카테고리 컬러 (다크모드에서 약간 밝게) */
+  --cat-observation: #10B981;
+  --cat-observation-bg: #064E3B;
+  --cat-todo: #60A5FA;
+  --cat-todo-bg: #1E3A5F;
+  --cat-private: #A78BFA;
+  --cat-private-bg: #4C1D95;
+  --cat-mindcare: #FB7185;
+  --cat-mindcare-bg: #881337;
+  --cat-lesson: #FBBF24;
+  --cat-lesson-bg: #78350F;
+  --cat-communication: #22D3EE;
+  --cat-communication-bg: #164E63;
+
+  /* 브랜드 민트 (온보딩/랜딩용) */
+  --teal: #10B981;
+  --teal-bg: #064E3B;
 }
 
 /* ─── Tailwind v4 theme tokens ─── */

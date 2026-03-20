@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TUK — 시작하기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:'Noto Sans KR',sans-serif;background:#fff;color:#191F28;overflow-x:hidden}
+
+:root{
+  --teal:#0D9B85;--teal-light:#12C4A6;--teal-bg:#E6F7F4;
+  --blue:#3182F6;--blue-bg:#E8F3FF;
+  --purple:#8B5CF6;--purple-bg:#F0EAFF;
+  --rose:#F43F5E;--rose-bg:#FEE8EC;
+  --amber:#D97706;--amber-bg:#FFF7E6;
+  --cyan:#0891B2;--cyan-bg:#E0F7FA;
+  --dark:#191F28;--gray50:#F7F8F9;--gray100:#F0F1F3;--gray300:#B0B8C1;--gray500:#6B7684;
+}
+
+/* ===== SECTIONS ===== */
+section{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 24px;position:relative}
+.inner{max-width:960px;width:100%;margin:0 auto}
+
+/* ===== REVEAL ===== */
+.rv{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.22,1,.36,1)}
+.rv.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* ===== HERO ===== */
+.hero{text-align:center;flex-direction:column;gap:0;background:#fff}
+.hero-logo{font-family:'Nunito',sans-serif;font-weight:900;font-size:64px;color:var(--teal);letter-spacing:2px;margin-bottom:24px}
+.hero-pain{font-size:18px;color:var(--gray500);line-height:1.7;margin-bottom:6px}
+.hero-pain strong{color:var(--dark);font-weight:700}
+.hero-tagline{font-size:28px;font-weight:700;color:var(--dark);margin-bottom:48px}
+.hero-tagline em{font-style:normal;color:var(--teal)}
+.scroll-hint{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--gray300);font-size:13px}
+.scroll-arrow{width:20px;height:20px;border-right:2px solid var(--gray300);border-bottom:2px solid var(--gray300);transform:rotate(45deg);animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(8px) rotate(45deg)}}
+
+/* ===== FEATURES ===== */
+.features{background:var(--gray50)}
+.features .inner{text-align:center}
+.sec-label{font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+.sec-title{font-size:clamp(28px,4vw,40px);font-weight:900;margin-bottom:40px;line-height:1.3}
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feat-card{background:#fff;border-radius:20px;padding:32px 20px;text-align:center;border:1px solid var(--gray100);transition:all .3s}
+.feat-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,.06);border-color:transparent}
+.feat-icon{width:56px;height:56px;border-radius:16px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.feat-card h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.feat-card p{font-size:13px;color:var(--gray500);line-height:1.6}
+
+/* ===== FLOW ===== */
+.flow-section{background:#fff}
+.flow-section .inner{text-align:center}
+.flow-row{display:flex;align-items:stretch;justify-content:center;gap:0;margin-top:48px}
+.flow-card{flex:0 1 280px;position:relative}
+.flow-card-inner{background:#fff;border:1px solid var(--gray100);border-radius:20px;padding:28px 24px;height:100%;display:flex;flex-direction:column}
+.flow-card-inner:hover{box-shadow:0 8px 30px rgba(0,0,0,.06);border-color:transparent}
+.flow-num{width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;margin-bottom:12px}
+.flow-card h3{font-size:16px;font-weight:700;margin-bottom:16px}
+.flow-connector{display:flex;align-items:center;justify-content:center;width:48px;flex-shrink:0}
+.flow-dots{display:flex;align-items:center;gap:4px}
+.flow-dots span{width:4px;height:4px;border-radius:50%;background:var(--teal);opacity:.4}
+.flow-dots span:last-child{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid var(--teal);border-radius:0;opacity:.6}
+
+/* Mini UIs inside flow cards */
+.mini-input{background:var(--gray50);border-radius:12px;padding:14px;position:relative;margin-bottom:12px;min-height:80px}
+.mini-input .mini-text{font-size:13px;color:var(--dark);line-height:1.5}
+.mini-tuk{position:absolute;bottom:10px;right:10px;width:32px;height:32px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800}
+.mini-icons{display:flex;gap:8px;position:absolute;bottom:12px;left:14px}
+.mini-icons span{font-size:14px;opacity:.3}
+
+.mini-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.mini-bar-label{font-size:11px;color:var(--gray500);width:56px;text-align:right;flex-shrink:0}
+.mini-bar-track{flex:1;height:8px;background:var(--gray100);border-radius:4px;overflow:hidden}
+.mini-bar-fill{height:100%;border-radius:4px}
+.mini-bar-pct{font-size:11px;color:var(--gray500);width:32px;text-align:right;flex-shrink:0}
+
+.mini-result{background:var(--teal-bg);border-radius:12px;padding:16px}
+.mini-check{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.mini-check-icon{width:20px;height:20px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center}
+.mini-check-icon svg{width:12px;height:12px}
+.mini-check span{font-size:13px;font-weight:600;color:#085041}
+.mini-sub{font-size:11px;color:var(--teal);margin-left:26px}
+
+/* ===== CTA ===== */
+.cta-section{background:linear-gradient(180deg,#fff 0%,var(--teal-bg) 100%);text-align:center;flex-direction:column;gap:16px}
+.cta-title{font-size:clamp(24px,4vw,36px);font-weight:900;margin-bottom:8px}
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;padding:16px 56px;background:var(--teal);color:#fff;font-size:17px;font-weight:700;border-radius:100px;border:none;cursor:pointer;transition:all .2s;font-family:inherit;margin-bottom:12px}
+.cta-btn:hover{background:var(--teal-light);transform:scale(1.02)}
+.cta-btn:active{transform:scale(.97)}
+.cta-sub{font-size:14px;color:var(--gray300)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  section{padding:60px 20px;min-height:auto}
+  .hero{min-height:100vh}
+  .hero-logo{font-size:48px}
+  .hero-tagline{font-size:22px}
+  .feat-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .flow-row{flex-direction:column;align-items:center;gap:0}
+  .flow-connector{width:auto;height:32px;transform:rotate(90deg)}
+  .flow-card{max-width:100%}
+}
+@media(max-width:480px){
+  .feat-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="inner">
+    <div class="hero-logo rv">TUK</div>
+    <p class="hero-pain rv d1">노션, 메모장, 카톡 나에게 보내기...<br><strong>이제 그만 흩어지세요.</strong></p>
+    <p class="hero-tagline rv d2">생각나면 <em>툭</em>, 정리는 AI가 <em>척</em>.</p>
+    <div class="scroll-hint rv d3">
+      <span>스크롤해보세요</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features">
+  <div class="inner">
+    <p class="sec-label rv">Features</p>
+    <h2 class="sec-title rv d1">이런 걸 해줍니다.</h2>
+    <div class="feat-grid">
+      <div class="feat-card rv d1">
+        <div class="feat-icon" style="background:var(--teal-bg)">✏️</div>
+        <h3>툭 던지기</h3>
+        <p>한 줄이든 열 줄이든,<br>형식 없이 던지세요.</p>
+      </div>
+      <div class="feat-card rv d2">
+        <div class="feat-icon" style="background:var(--blue-bg)">🤖</div>
+        <h3>AI 자동 분류</h3>
+        <p>학생 관찰, 할 일, 수업 아이디어...<br>AI가 알아서 분류합니다.</p>
+      </div>
+      <div class="feat-card rv d3">
+        <div class="feat-icon" style="background:var(--amber-bg)">📊</div>
+        <h3>AI 요약</h3>
+        <p>메모가 쌓이면<br>핵심만 뽑아드립니다.</p>
+      </div>
+      <div class="feat-card rv d4">
+        <div class="feat-icon" style="background:var(--purple-bg)">🔒</div>
+        <h3>비밀 보호</h3>
+        <p>민감한 기록은<br>잠금으로 안전하게.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FLOW ===== -->
+<section class="flow-section">
+  <div class="inner">
+    <p class="sec-label rv">How it works</p>
+    <h2 class="sec-title rv d1">이렇게 동작합니다.</h2>
+    <div class="flow-row">
+
+      <!-- Step 1: Input -->
+      <div class="flow-card rv d1">
+        <div class="flow-card-inner">
+          <div class="flow-num">1</div>
+          <h3>입력</h3>
+          <div class="mini-input">
+            <div class="mini-text">"철수 오늘 수학 시간에<br>친구 풀이 도와줌"</div>
+            <div class="mini-icons"><span>📷</span><span>🎤</span></div>
+            <div class="mini-tuk">툭</div>
+          </div>
+          <p style="font-size:12px;color:var(--gray300);margin-top:auto">떠오르는 대로 적고, 툭 누르면 끝.</p>
+        </div>
+      </div>
+
+      <!-- Connector -->
+      <div class="flow-connector rv d2">
+        <div class="flow-dots"><span></span><span></span><span></span><span></span></div>
+      </div>
+
+      <!-- Step 2: AI Classify -->
+      <div class="flow-card rv d2">
+        <div class="flow-card-inner">
+          <div class="flow-num">2</div>
+          <h3>AI 분류</h3>
+          <div style="margin-bottom:12px">
+            <div class="mini-bar-row">
+              <div class="mini-bar-label" style="font-weight:600;color:var(--dark)">학생 관찰</div>
+              <div class="mini-bar-track"><div class="mini-bar-fill" style="width:93%;background:var(--teal)"></div></div>
+              <div class="mini-bar-pct" style="font-weight:600;color:var(--teal)">93%</div>
+            </div>
+            <div class="mini-bar-row">
+              <div class="mini-bar-label">할 일</div>
+              <div class="mini-bar-track"><div class="mini-bar-fill" style="width:4%;background:var(--gray300)"></div></div>
+              <div class="mini-bar-pct">4%</div>
+            </div>
+            <div class="mini-bar-row">
+              <div class="mini-bar-label">외부 소통</div>
+              <div class="mini-bar-track"><div class="mini-bar-fill" style="width:3%;background:var(--gray300)"></div></div>
+              <div class="mini-bar-pct">3%</div>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--gray300);margin-top:auto">AI가 맥락을 읽고 카테고리를 판단합니다.</p>
+        </div>
+      </div>
+
+      <!-- Connector -->
+      <div class="flow-connector rv d3">
+        <div class="flow-dots"><span></span><span></span><span></span><span></span></div>
+      </div>
+
+      <!-- Step 3: Done -->
+      <div class="flow-card rv d3">
+        <div class="flow-card-inner">
+          <div class="flow-num">3</div>
+          <h3>정리 완료</h3>
+          <div class="mini-result">
+            <div class="mini-check">
+              <div class="mini-check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></div>
+              <span>학생 관찰에 저장됨</span>
+            </div>
+            <div class="mini-sub">→ 철수 타임라인에 추가</div>
+          </div>
+          <div style="margin-top:12px;padding:12px;background:var(--gray50);border-radius:10px">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+              <span style="font-size:11px;font-weight:600;background:var(--teal-bg);color:#085041;padding:1px 8px;border-radius:100px">학생 관찰</span>
+              <span style="font-size:10px;color:var(--gray300)">방금 전</span>
+            </div>
+            <div style="font-size:12px;color:var(--dark)">철수 오늘 수학 시간에 친구 풀이 도와줌</div>
+          </div>
+          <p style="font-size:12px;color:var(--gray300);margin-top:auto;padding-top:8px">자동으로 정리되고, 언제든 꺼내볼 수 있어요.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <div class="inner">
+    <h2 class="cta-title rv">지금 바로 시작해보세요.</h2>
+    <button class="cta-btn rv d1" onclick="location.href='/home'">시작하기</button>
+    <p class="cta-sub rv d2">한 줄만 던져보세요. 나머지는 AI가.</p>
+  </div>
+</section>
+
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})
+},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
